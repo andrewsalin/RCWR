@@ -101,6 +101,71 @@
     background: #14513f; text-decoration: underline; outline: 2px solid #9cc9b2;
   }
   .detail-link[hidden] { display: none; }
+    
+  /* 下方影片與首頁按鈕區 space-between(左右兩邊) */
+  .bottom-navigation {
+      max-width: 980px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: #e5f2e9;
+      border: 1px solid #b6d5c1;
+      border-radius: 15px;
+  }
+
+  .bottom-navigation h3 {
+      color: #286448;
+      margin-top: 0;
+      margin-bottom: 18px;
+  }
+
+
+  .bottom-buttons {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 20px;
+  }
+
+  .bottom-buttons a {
+      display: inline-block;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 9px;
+      font-size: 17px;
+      transition: 0.3s;
+  }
+  .video-button {
+      background-color: #288b5b;
+      color: white;
+  }
+
+  .video-button:hover {
+      background-color: #14513f;
+  }
+
+  .home-button {
+      background-color: white;
+      color: #288b5b;
+      border: 1px solid #288b5b;
+  }
+  .bottom-buttons a:hover {
+      background-color: #d4eadb;
+  }
+
+  /* 手機版 */
+  @media (max-width: 700px) {
+      .bottom-buttons {
+          flex-wrap: wrap;
+      }
+
+      .bottom-buttons a {
+          padding: 10px 15px;
+          font-size: 15px;
+          
+      }
+  }  
+
+
 
   footer { max-width: 980px; margin: 18px auto 0; color: #73817b; text-align: center; font-size: 12px; }
   @media (max-width: 700px) {
@@ -148,7 +213,7 @@
       <span class="picture"><img src="images/PET-resin-material.png" alt="PET 樹脂原料顆粒"></span><strong>① 原料</strong><small>PET 樹脂材料</small>
     </button>
     <button class="station s2" data-stage="1" aria-pressed="false">
-      <span class="picture"><img src="images/PET-Manufacture.png" alt="使用 PET 寶特瓶製造"></span><strong>② 製造</strong><small>瓶胚與寶特瓶成形</small>
+      <span class="picture"><img src="images/PET-manufacture.png" alt="使用 PET 寶特瓶製造"></span><strong>② 製造</strong><small>瓶胚與寶特瓶成形</small>
     </button>
     <button class="station s3" data-stage="2" aria-pressed="false">
       <span class="picture"><img src="images/PET-use.png" alt="使用 PET 寶特瓶飲水"></span><strong>③ 使用</strong><small>裝填、販售與使用</small>
@@ -171,6 +236,47 @@
     <p class="hint"><strong>請點選上方任一站點的圖片或標題，這裡就會顯示該站的簡介。</strong></p>
   </section>
 </main>
+<div class="bottom-navigation">
+
+    <h3>延伸學習與網站導覽</h3>
+ 
+
+    <div class="bottom-buttons">
+
+        <a href="https://www.youtube.com/shorts/VgTcUQZhcpI"
+           target="_blank" rel="noopener"
+           class="video-button">
+             ▶ From Plastic Pellets to Bottles           
+        </a>
+        
+        <a href="https://www.youtube.com/watch?v=YC7PKcU0kp4"
+           target="_blank" rel="noopener"
+           class="video-button">
+             ▶ 科學小教室影片：塑膠材料回收再利用介紹影片           <!==：塑膠材料回收再利用介紹影片-->
+        </a>
+
+        <a href="index.html">
+             ⌂ 返回首頁
+        </a>
+    </div>
+
+</div>
+  
+
+ 
+<!--<p style="text-align: left; margin: 22px auto;">
+    <a href="https://www.youtube.com/watch?v=YC7PKcU0kp4" target="_blank" rel="noopener"
+       style="display: inline-block;
+              padding: 12px 30px;
+              background-color: #288b5b;
+              color: white;
+              text-decoration: none;
+              border-radius: 9px;
+              font-size: 18px;">
+        科學小教室:塑膠材料回收再利用介紹影片
+    </a>
+</p>
+
 
 <p style="text-align: center; margin: 22px auto;">
     <a href="index.html"
@@ -183,7 +289,7 @@
               font-size: 18px;">
         返回首頁
     </a>
-</p>
+</p>  -->
 
 <script>
 const stageDetails = [
