@@ -747,6 +747,14 @@
     </g>
 
     <g
+   id="product-PL_egg_carton">
+        <text
+   id="text10">有蓋裝蛋盒</text>
+        <desc
+   id="desc10">常見編號／材質：1 (PET)</desc>             
+    </g>
+
+    <g
    id="product-Soft_drink">
         <text
    id="text12">寶特瓶汽水</text>
@@ -754,6 +762,7 @@
    id="desc12">常見編號／材質：1 (PET)</desc>             
     </g>
 
+   
     <g
    id="product-Fresh_milk">
         <text
