@@ -4,17 +4,139 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>循環利用零廢棄</title>
-  <style>body{font-family:"Microsoft JhengHei",sans-serif;line-height:1.8} 
-      .photo-gallery{display:flex;flex-wrap:wrap;gap:12px}
-      .photo-gallery img{width:200px;height:auto}
+  <style>
+       body{
+         font-family:"Microsoft JhengHei",sans-serif;
+         line-height:1.8
+       } 
 
-      /* 緣起：段落文字設定 */
-      #origin p{font-size:18px;line-height:1.8}
-      nav{line-height:2}
+      .photo-gallery{
+         display:flex;
+         flex-wrap:wrap;
+         gap:12px
+       }
+
+      .photo-gallery img{
+         width:200px;
+         height:auto
+       }
+
+      /* 緣起：段落文字設定
+      #origin p{
+          font-family:"Microsoft JhengHei",sans-serif;
+          font-size:16px;
+          line-height:1.0}
+         nav{line-height:2} */
+
+     
+        /* 緣起：整個區塊背景設定 */
+       #origin {
+        background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url("images/PET-resin-material.png");
+        background-size: cover;
+        background-position: center;
+        padding: 20px;          /* 增加內距，讓文字不要緊貼背景邊緣 */
+        border-radius: 12px;    /* 圓角邊框 */
+       }
 
       /* 緣起：標題設定 */
       #origin h2 {
-        font-size: 28px; }
+        font-size: 28px; 
+       }
+
+      /* 緣起：整段文字區塊設定 */
+      .origin-content {
+          font-family: "Microsoft JhengHei", sans-serif;
+          font-size: 16px;
+          line-height: 1.8;
+          white-space: pre-line;    /* 保留 HTML 原始文字中的換行，但不保留多餘的連續空白 */
+          text-align: center;
+       }  
+
+       /* 特別強調的句子 */
+       .special-quote {
+           display: flex;                  /* 啟用彈性排版 */
+           justify-content: center;        /* 水平置中 */
+           align-items: center;            /* 垂直置中 */
+           white-space: normal;            /* 覆蓋外層的 pre-line，避免多餘空白行 */
+           width: fit-content;             /* 背景寬度依照文字內容調整 */
+           min-height: 70px;
+           max-width: 90%;
+           font-size: 26px;
+           font-weight: bold;
+           color: #176b45;
+           text-align: center;
+           margin: 35px auto;              /* 讓這個小區塊在網頁中水平置中 */
+           padding: 10px 22px;                      
+           background-color: #e8f5e9;
+           border-radius: 12px;
+        }  
+
+        /* 右下角浮動語錄小氣球 */
+       .quote-balloon {
+           position: fixed;
+           right: 25px;
+           bottom: 30px;
+
+           display: flex;                  /* 啟用彈性排版 */
+           flex-direction: column;         /* 讓語錄與作者由上往下排列 */
+           justify-content: center;        /* 垂直置中 */
+           align-items: center;            /* 水平置中 */
+
+           width: 180px;
+           height: 180px;
+           box-sizing: border-box;         /* 讓設定的寬度包含內距及邊框 */
+           padding: 15px;
+
+           background-color: #e5f3ff;
+           border: 2px solid #9bc9e8;
+           border-radius: 50%;
+
+           text-align: center;
+           font-size: 12px;
+           line-height: 1.4;
+
+           box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+           z-index: 999;                   /* 讓氣球顯示在一般內容上方 */
+           animation: floating 4s ease-in-out infinite;
+       }
+
+       /* 每一句各自一行 */
+       .quote-balloon span {
+           display: block;                 /* 讓每句語錄各佔一行 */
+        }                         
+
+      /* 作者 */
+       .quote-balloon p {
+           font-size: 12px;
+           font-weight: bold;
+           margin: 10px 0 0;
+       }
+
+       /* 上下浮動動畫 */
+       @keyframes floating {
+          0%, 100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-12px);
+          }
+        }   
+
+        /* 手機版響應式調整 */
+        @media (max-width: 600px) {
+          .quote-balloon {
+            width: 160px;                  /* 寬高一致，維持正圓形 */
+            height: 160px;
+            right: 10px;
+            bottom: 55px;
+            font-size: 11px;
+            padding: 12px;
+           }
+
+          .quote-balloon p {
+            font-size: 10px;
+           }
+       }
  
   </style>
 
@@ -38,16 +160,40 @@
    <!-- 區段一：緣起 -->
    <section id="origin">
      <h2>一、緣起</h2>
+     <div class="origin-content">
+       <strong>
+         當初塑膠產品的發明提供了人類生活上諸多便利。
+         如今卻變成環保的公敵，問題應該在於我們的「使用習慣必須改變」。
+         之前常在各種塑膠製品底部看到有一個三角形中有數字號碼的圖形標記。
+         當時只知道這是塑膠品項回收標示，但不甚了解該號碼代表的意義。
+         這次趁參加「氣候變遷【循環零廢棄】」的課程學習深入了解此號碼之意及其對應的回收處理機制。
+         課後做此"生活常用塑膠資材介紹與回收的認知"網頁提供有興趣者參閱。
+         希望能藉由了解生活廢棄物所造成的問題，進而開始響應【循環零廢棄】行動。
+         從小小動心起念的改變讓我們創造不同的生活環境。
+      
+        【循環零廢棄】並非就是"不用塑膠製品"，而是提高產品的使用次數，延長產品的生命週期。
+         改變我們用完即丟的使用習慣，減少一次性用品的消耗。
+         從源頭減量，重複使用到資源回收，建立更有效率的資源循環模式。
+       </strong> 
      
-     <p>常看到人行道垃圾桶經常滿溢，不僅破壞了市容更會滋生病媒蒼蠅 蟑螂 老鼠等造成傳染病</p>
-     <p>黃色垃圾車於傍晚出巡，隨車播放《給愛麗絲》或《少女的祈禱》，</p>
-     <p>沿路收集等在路旁提著專用垃圾袋民眾手上的垃圾，這是台灣特有的家庭廢棄物清運文化</p>
-     <p>偶有新聞報導垃圾暫置場/焚化爐場各種發生的事件及衍生的問題</p>
-
+       <div class="special-quote">
+          當你不發聲，你想要的就不會發生。
+       </div>
+     </div>
+     
      <p><a href="#top">↑ 回到頁首</a></p>
-
    </section>
-  
+
+   <!-- 右下角浮動語錄小氣球（移至獨立區塊，避免受緣起樣式干擾） -->
+   <div class="quote-balloon"> 
+      <strong>   
+         <span>唯有了解，才會關心；</span>
+         <span>唯有關心，才有行動；</span>
+         <span>唯有行動，生命才有希望。</span>    
+      </strong>
+      <p>__珍古德博士__</p>
+   </div>            
+      
    <hr>
 
    <!-- 區段二：照片集 -->
@@ -56,12 +202,13 @@
 
      <p>生活現況照片：</p>
 
-     <div class="photo-gallery">
-         <img src="垃圾桶況.png" alt="垃圾桶況">
-         <img src="倒垃圾.png" alt="倒垃圾">
-         <img src="垃圾暫置場.png" alt="垃圾暫置場">
-         <img src="焚化爐場.png" alt="焚化爐場">
-     </div>
+       <object
+       data="垃圾圖畫2.svg"
+       type="image/svg+xml"
+       width="100%"
+       height="580">
+      </object>
+
 
      <p><a href="#top">↑ 回到頁首</a></p>
 
