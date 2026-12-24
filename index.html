@@ -21,6 +21,37 @@
          height:auto
        }
 
+      /* 燈箱深色半透明背景遮罩 */
+      .lightbox-overlay {
+         display: none;                /* 平時隱藏 */
+         position: fixed;
+         top: 0; left: 0;
+         width: 100%; height: 100%;
+         background: rgba(0, 0, 0, 0.85);
+         justify-content: center;
+         align-items: center;
+         z-index: 1000;
+         cursor: zoom-out;
+       }
+
+     /* 燈箱開啟狀態 */
+     .lightbox-overlay.active {
+         display: flex;
+       }
+
+     /* 放大後的單獨照片樣式 */
+     .lightbox-overlay img {
+         max-width: 85%;
+         max-height: 85%;
+         border-radius: 8px;
+         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+         background-color: #fff;       /* 若照片有透明底色可避免變黑 */
+       }
+
+
+
+
+
       /* 緣起：段落文字設定
       #origin p{
           font-family:"Microsoft JhengHei",sans-serif;
@@ -30,113 +61,180 @@
 
      
         /* 緣起：整個區塊背景設定 */
-       #origin {
-        background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url("images/PET-resin-material.png");
-        background-size: cover;
-        background-position: center;
-        padding: 20px;          /* 增加內距，讓文字不要緊貼背景邊緣 */
-        border-radius: 12px;    /* 圓角邊框 */
-       }
+        #origin {
+         background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url("images/PET-resin-material.png");
+         background-size: cover;
+         background-position: center;
+         padding: 20px;          /* 增加內距，讓文字不要緊貼背景邊緣 */
+         border-radius: 12px;    /* 圓角邊框 */
+        }
 
-      /* 緣起：標題設定 */
-      #origin h2 {
-        font-size: 28px; 
-       }
+        /* 緣起：標題設定 */
+        #origin h2 {
+          font-size: 28px; 
+        }
 
-      /* 緣起：整段文字區塊設定 */
-      .origin-content {
+
+        /* 七種塑膠材料比較:整個區塊背景設定 */
+        #recycling-comparison {
+         background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url("images/PET-Flakes.png");
+         background-size: cover;
+         background-position: center;
+         padding: 20px;          /* 增加內距，讓文字不要緊貼背景邊緣 */
+         border-radius: 12px;    /* 圓角邊框 */
+        }
+
+
+       /* 緣起：標題設定 */
+        #recycling-comparison h2 {
+          font-size: 28px; 
+        }
+
+       /* 緣起：整段文字區塊設定 */
+        .origin-content {
           font-family: "Microsoft JhengHei", sans-serif;
           font-size: 16px;
           line-height: 1.8;
           white-space: pre-line;    /* 保留 HTML 原始文字中的換行，但不保留多餘的連續空白 */
           text-align: center;
-       }  
+        }  
 
        /* 特別強調的句子 */
-       .special-quote {
+        .special-quote {
+           position: relative;             /* 讓內部的兩個 span 可以定位在同一條水平軌道上 */
            display: flex;                  /* 啟用彈性排版 */
-           justify-content: center;        /* 水平置中 */
            align-items: center;            /* 垂直置中 */
-           white-space: normal;            /* 覆蓋外層的 pre-line，避免多餘空白行 */
-           width: fit-content;             /* 背景寬度依照文字內容調整 */
+           white-space: nowrap;            /* 覆蓋外層的 pre-line，避免多餘空白行 */
+           overflow: hidden;               /* 隱藏超出綠框範圍的文字 */
+           width: 600px;                   /* 背景寬度依照文字內容調整 */
            min-height: 70px;
            max-width: 90%;
            font-size: 26px;
            font-weight: bold;
            color: #176b45;
-           text-align: center;
+           /* text-align: center; */
            margin: 35px auto;              /* 讓這個小區塊在網頁中水平置中 */
            padding: 10px 22px;                      
            background-color: #e8f5e9;
            border-radius: 12px;
-        }  
+           box-sizing: border-box;
+         }  
+         
+        /* 跑馬燈滑動文字設定 */  /* 兩段文字的共用軌道設定 */
+         .special-quote span {
+            position: absolute;             /* 讓兩句話疊在同一條水平線上，不會一前一後擠在一起 */
+            left: 0;                        /* 從綠框最左側基準點開始計算 */
+            display: inline-block;
+            padding-left: 100%;             /* 讓文字從綠框最右側外面開始進場 */
+            animation: marquee-scroll 32s linear infinite; /* 10秒跑完一趟、等速、無限循環 */
+        }
+
+        /* 第一句：0 秒立刻出發 */
+         .special-quote span:nth-child(1) {
+            animation-delay: 0s;
+         }
+ 
+        /* 第二句：延遲 8 秒（等第一句剛好跑完一半週期）再出發 */
+         .special-quote span:nth-child(2) {
+             animation-delay: 8s;
+         }
+
+        /* 第三句：延遲 16 秒（等第二句剛好跑完一半週期）再出發 */
+         .special-quote span:nth-child(3) {
+             animation-delay: 16s;
+         }
+
+        /* 第四句：延遲 24 秒（等第三句剛好跑完一半週期）再出發 */
+         .special-quote span:nth-child(4) {
+             animation-delay: 24s;
+         }
+
+        /* 滑鼠移上去時暫停，方便閱讀 */
+         .special-quote:hover span {
+             animation-play-state: paused;
+         }
+
+        /* 跑馬燈動畫路徑：從右邊滑到左邊完全消失 */
+        @keyframes marquee-scroll {
+             0% {
+                transform: translateX(0);             /* 準備從右側進場 */
+                }
+            31% {
+                transform: translateX(-100%);         /* 在第 10 秒（31%）時完全滑出左側 */
+                }     
+
+           100% {
+                transform: translateX(-100%);        /* 第 10~20 秒停留在左側畫面外，等另一句跑完 */
+                }
+        }
+
 
         /* 右下角浮動語錄小氣球 */
-       .quote-balloon {
-           position: fixed;
-           right: 25px;
-           bottom: 30px;
+         .quote-balloon {
+            position: fixed;
+            right: 25px;
+            bottom: 30px;
 
-           display: flex;                  /* 啟用彈性排版 */
-           flex-direction: column;         /* 讓語錄與作者由上往下排列 */
-           justify-content: center;        /* 垂直置中 */
-           align-items: center;            /* 水平置中 */
+            display: flex;                  /* 啟用彈性排版 */
+            flex-direction: column;         /* 讓語錄與作者由上往下排列 */
+            justify-content: center;        /* 垂直置中 */
+            align-items: center;            /* 水平置中 */
 
-           width: 180px;
-           height: 180px;
-           box-sizing: border-box;         /* 讓設定的寬度包含內距及邊框 */
-           padding: 15px;
+            width: 180px;
+            height: 180px;
+            box-sizing: border-box;         /* 讓設定的寬度包含內距及邊框 */
+            padding: 15px;
 
-           background-color: #e5f3ff;
-           border: 2px solid #9bc9e8;
-           border-radius: 50%;
+            background-color: #e5f3ff;
+            border: 2px solid #9bc9e8;
+            border-radius: 50%;
 
-           text-align: center;
-           font-size: 12px;
-           line-height: 1.4;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.4;
 
-           box-shadow: 0 5px 12px rgba(0,0,0,0.15);
-           z-index: 999;                   /* 讓氣球顯示在一般內容上方 */
-           animation: floating 4s ease-in-out infinite;
-       }
+            box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+            z-index: 999;                   /* 讓氣球顯示在一般內容上方 */
+            animation: floating 4s ease-in-out infinite;
+         }
 
        /* 每一句各自一行 */
-       .quote-balloon span {
+        .quote-balloon span {
            display: block;                 /* 讓每句語錄各佔一行 */
-        }                         
+         }                         
 
-      /* 作者 */
-       .quote-balloon p {
+       /* 作者 */
+        .quote-balloon p {
            font-size: 12px;
            font-weight: bold;
            margin: 10px 0 0;
-       }
+         }
 
        /* 上下浮動動畫 */
-       @keyframes floating {
+        @keyframes floating {
           0%, 100% {
             transform: translateY(0);
           }
           50% {
             transform: translateY(-12px);
           }
-        }   
-
+         }   
+ 
         /* 手機版響應式調整 */
-        @media (max-width: 600px) {
-          .quote-balloon {
-            width: 160px;                  /* 寬高一致，維持正圓形 */
-            height: 160px;
-            right: 10px;
-            bottom: 55px;
-            font-size: 11px;
-            padding: 12px;
+         @media (max-width: 600px) {
+           .quote-balloon {
+             width: 160px;                  /* 寬高一致，維持正圓形 */
+             height: 160px;
+             right: 10px;
+             bottom: 55px;
+             font-size: 11px;
+             padding: 12px;
            }
 
           .quote-balloon p {
-            font-size: 10px;
+             font-size: 10px;
            }
-       }
+        }
  
   </style>
 
@@ -162,9 +260,9 @@
      <h2>一、緣起</h2>
      <div class="origin-content">
        <strong>
-         當初塑膠產品的發明提供了人類生活上諸多便利。
-         如今卻變成環保的公敵，問題應該在於我們的「使用習慣必須改變」。
-         之前常在各種塑膠製品底部看到有一個三角形中有數字號碼的圖形標記。
+         塑膠工業的發展帶給了人類生活上諸多便利與經濟成長動能，
+         如今塑膠產品卻演變成環保的公敵，問題的核心並不在材料本身，而是「用過即丟」的一次性使用習慣必須改變。
+         之前在各種塑膠製品上會看到有一個三角形中有數字號碼的圖形標記。
          當時只知道這是塑膠品項回收標示，但不甚了解該號碼代表的意義。
          這次趁參加「氣候變遷【循環零廢棄】」的課程學習深入了解此號碼之意及其對應的回收處理機制。
          課後做此"生活常用塑膠資材介紹與回收的認知"網頁提供有興趣者參閱。
@@ -177,7 +275,10 @@
        </strong> 
      
        <div class="special-quote">
-          當你不發聲，你想要的就不會發生。
+         <span> 當你不發聲，你想要的就不會發生。</span>  
+         <span>「回收」是生活中最小環保行動，是練習守護環境的第一步。</span>
+         <span>你的「小小」改變，「大大」影響你的生活環境。</span> 
+         <span>沒有人是局外人，你的每一次行動都在決定未來。</span>
        </div>
      </div>
      
@@ -203,7 +304,8 @@
      <p>生活現況照片：</p>
 
        <object
-       data="垃圾圖畫2.svg"
+       id="svg-gallery"
+       data="垃圾圖畫1.svg"
        type="image/svg+xml"
        width="100%"
        height="580">
@@ -237,9 +339,29 @@
 
    <!-- 區段四：七種塑膠材料回收再利用比較 -->
    <section id="recycling-comparison">
-
+       
      <h2>四、七種塑膠材料回收再利用比較</h2>
-     <p>進一步了解各種材料回收後如何分選、再生，以及可以製成哪些新產品。</p>
+
+     <div class="origin-content">
+       <strong>
+         進一步了解各種廢棄物透過精準的分類清洗、破碎造粒與創新再製技術。
+         探索資源如何在循環經濟體系中延續生命價值，
+         看見每一件廢棄物重獲新生的循環旅程。
+         從源頭精準的分類做起，讓資源不再成為環境的負擔，一起實踐永續零廢棄的綠色生活！
+         原本被視為垃圾的塑膠、紙類與金屬都能華麗轉身，
+         成為兼具實用與環保的新世代生活用品。
+
+       </strong>
+
+         <div class="special-quote">
+         <span>認識各種材料回收後如何分選、再生，以及可以製成哪些新產品。</span>  
+         <span>比起記住「這個要丟那兒」，理解材料性質才可以學會自己判斷。</span>
+         <span>環保不是他人的工作責任，而是你我一起練習一起推動的日常。</span> 
+         <span>認識環境問題，找到自己能參與改變的方法。</span>
+         </div>
+
+     </div>
+ 
      <ul>
        <li><a href="recycling.html">進入七種塑膠材料回收再利用比較專區
            </a>
@@ -259,9 +381,9 @@
     <h2>五、塑膠材料知識闖關遊戲</h2>
 
     <h3>遊戲玩法說明</h3>
-    <p>認識七種常見塑膠材料後，來挑戰你的環保知識吧！</p>
-    <p>答題後立即顯示正確答案及材料說明，
-     不計分，作為個人學習後測驗。</p>
+    <p><strong>認識七種常見塑膠材料後，來挑戰你的環保知識吧！</strong></p>
+    <p><strong>答題後立即顯示正確答案及材料說明，
+               不計分，作為個人學習後測驗。</strong></p>
 
     <ul>
        <li><a href="quiz.html">開始塑膠材料知識測驗
@@ -274,7 +396,47 @@
     <p><a href="#top">↑ 回到頁首</a></p>
 
    </section>
+     <!-- 燈箱彈出視窗 -->
+<div id="lightbox" class="lightbox-overlay" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="放大檢視照片">
+</div>
 
+<script>
+  const svgObject = document.getElementById('svg-gallery');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+
+  // 必須等外部 SVG 檔案完全載入後，才能存取裡面的元素
+  svgObject.addEventListener('load', function() {
+    const svgDoc = svgObject.contentDocument; // 取得 SVG 內部文件結構
+    if (!svgDoc) return;
+
+    // 找出 SVG 裡所有的 <image> 照片標籤
+    const images = svgDoc.querySelectorAll('image');
+
+    images.forEach(img => {
+      // 讓滑鼠移到 SVG 內的照片上時變成放大鏡游標，提示可以點擊
+      img.style.cursor = 'zoom-in';
+
+      img.addEventListener('click', function() {
+        // 讀取照片路徑（相容新版 href 與舊版 xlink:href）
+        let imgSrc = img.getAttribute('href') || img.getAttribute('xlink:href');
+        
+        if (imgSrc) {
+          // 確保相對路徑能正確對應到主網頁位置
+          const resolvedUrl = new URL(imgSrc, svgObject.data).href;
+          lightboxImg.src = resolvedUrl;
+          lightbox.classList.add('active');
+        }
+      });
+    });
+  });
+
+  // 點擊任何地方關閉燈箱
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+  }
+</script>
 
 </body>
 </html>
