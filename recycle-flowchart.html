@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+   <title>塑膠產品製造與回收處理流程圖</title>
+   <style>
+       body{
+         font-family:"Microsoft JhengHei",sans-serif;
+         line-height:1.8;
+         margin: 15px;
+       } 
+
+      .photo-gallery{
+         display:flex;
+         flex-wrap:wrap;
+         gap:12px
+       }
+
+      .photo-gallery img{
+         width:200px;
+         height:auto
+       }
+       
+       /* 流程圖區域 */
+        #flowchart {
+            text-align: center;
+        }
+
+        #flowchart h2 {
+            font-size: 26px;
+        }
+
+       /* 綠色返回按鈕 */
+        .back-button {
+            display: inline-block;                /* 讓連結呈現按鈕區塊 */
+            padding: 10px 22px;
+
+            background-color: #23834b;
+            color: white;                         /* 白色文字 */
+
+            font-size: 17px;
+            font-weight: bold;
+            text-decoration: none;                /* 移除超連結底線 */
+
+            border-radius: 10px;
+            margin: 20px 0;
+
+            transition: background-color 0.3s;   /* 讓滑鼠移入顏色變化更平順 */
+         }
+
+        /* 滑鼠移入效果 */
+        .back-button:hover {                      /* 滑鼠移入時改變背景顏色 */
+            background-color: #176b3a;
+         }
+
+        /* 設定按鈕樣式，按鈕置中 */
+        .navigation {
+            text-align: center;
+         }
+
+        /* 手機版 */
+        @media (max-width: 600px) {
+            .back-button {
+                font-size: 15px;
+                padding: 9px 15px;
+             }
+         }
+
+
+    
+    </style>
+
+</head>
+
+<body>
+
+ <!-- 區段一：塑膠產品製造與回收處理流程圖 -->
+   
+  <main>
+
+   <section id="flowchart">
+     <h2>一、塑膠產品製造與回收處理流程圖</h2>
+
+       <object
+          id="svg-gallery"
+          data="recycle-flowchart.svg"
+          type="image/svg+xml"
+          width="100%"
+          height="580">
+       </object>
+  
+    </section>
+
+  <!-- 返回按鈕 -->  
+
+    <nav class="navigation">
+      <a href="recycling.html" class="back-button">← 返回七種塑膠材料回收再利用比較
+      </a>
+       
+    </nav>
+  </main>
+
+</body>
+</html>

@@ -93,7 +93,7 @@
        /* 緣起：整段文字區塊設定 */
         .origin-content {
           font-family: "Microsoft JhengHei", sans-serif;
-          font-size: 16px;
+          font-size: 18px;
           line-height: 1.8;
           white-space: pre-line;    /* 保留 HTML 原始文字中的換行，但不保留多餘的連續空白 */
           text-align: center;
@@ -278,7 +278,7 @@
          <span> 當你不發聲，你想要的就不會發生。</span>  
          <span>「回收」是生活中最小環保行動，是練習守護環境的第一步。</span>
          <span>你的「小小」改變，「大大」影響你的生活環境。</span> 
-         <span>沒有人是局外人，你的每一次行動都在決定未來。</span>
+         <span>沒有人是局外人，你的每一次行動都在決定你的未來。</span>
        </div>
      </div>
      
@@ -330,6 +330,17 @@
            環境部推廣短影音：2號-HDPE/4號-LDPE/5號-PP 3類塑膠袋介紹說明 【生活中的化學 | 吃小吃「盤子套塑膠袋」真的安全嗎？】    </a>
        </li>
      </ul>
+    
+     <div class="origin-content">
+       <strong>
+         請問您已瀏覽了以上短影音否? 有什麼感想?
+         將餐盤套上塑膠袋再盛裝食物，這是時下很多攤販/小吃店常見的做法。
+         我認為這是店家貪圖「不用洗餐盤」便利之招數；問題是你怎麼知道其用的是那一類塑膠袋?
+         更何況塑膠產品在接觸高溫食物時亦會熱熔出化學物質隨著食物讓我們吃下肚。
+         想一想基於自身安全健康的理由是否應該要改變我們的消費習慣了。
+         順便提醒市面上塑膠回收編號7的「美耐皿碗盤」也是有相同需要注意的問題. 
+       </strong>
+     </div>
 
      <p><a href="#top">↑ 回到頁首</a></p>
 
@@ -397,46 +408,46 @@
 
    </section>
      <!-- 燈箱彈出視窗 -->
-<div id="lightbox" class="lightbox-overlay" onclick="closeLightbox()">
-  <img id="lightbox-img" src="" alt="放大檢視照片">
-</div>
+      <div id="lightbox" class="lightbox-overlay" onclick="closeLightbox()">
+      <img id="lightbox-img" src="" alt="放大檢視照片">
+     </div>
 
-<script>
-  const svgObject = document.getElementById('svg-gallery');
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
+  <script>
+     const svgObject = document.getElementById('svg-gallery');
+     const lightbox = document.getElementById('lightbox');
+     const lightboxImg = document.getElementById('lightbox-img');
 
-  // 必須等外部 SVG 檔案完全載入後，才能存取裡面的元素
-  svgObject.addEventListener('load', function() {
-    const svgDoc = svgObject.contentDocument; // 取得 SVG 內部文件結構
-    if (!svgDoc) return;
+    // 必須等外部 SVG 檔案完全載入後，才能存取裡面的元素
+          svgObject.addEventListener('load', function() {
+          const svgDoc = svgObject.contentDocument; // 取得 SVG 內部文件結構
+          if (!svgDoc) return;
 
     // 找出 SVG 裡所有的 <image> 照片標籤
-    const images = svgDoc.querySelectorAll('image');
+          const images = svgDoc.querySelectorAll('image');
+ 
+          images.forEach(img => {
+    // 讓滑鼠移到 SVG 內的照片上時變成放大鏡游標，提示可以點擊
+          img.style.cursor = 'zoom-in';
 
-    images.forEach(img => {
-      // 讓滑鼠移到 SVG 內的照片上時變成放大鏡游標，提示可以點擊
-      img.style.cursor = 'zoom-in';
-
-      img.addEventListener('click', function() {
-        // 讀取照片路徑（相容新版 href 與舊版 xlink:href）
-        let imgSrc = img.getAttribute('href') || img.getAttribute('xlink:href');
+          img.addEventListener('click', function() {
+    // 讀取照片路徑（相容新版 href 與舊版 xlink:href）
+          let imgSrc = img.getAttribute('href') || img.getAttribute('xlink:href');
         
-        if (imgSrc) {
-          // 確保相對路徑能正確對應到主網頁位置
+          if (imgSrc) {
+    // 確保相對路徑能正確對應到主網頁位置
           const resolvedUrl = new URL(imgSrc, svgObject.data).href;
           lightboxImg.src = resolvedUrl;
           lightbox.classList.add('active');
-        }
-      });
-    });
-  });
+           }
+         });
+       });
+     });
 
-  // 點擊任何地方關閉燈箱
-  function closeLightbox() {
-    lightbox.classList.remove('active');
-  }
-</script>
+    // 點擊任何地方關閉燈箱
+         function closeLightbox() {
+         lightbox.classList.remove('active');
+        }
+  </script>
 
 </body>
 </html>
